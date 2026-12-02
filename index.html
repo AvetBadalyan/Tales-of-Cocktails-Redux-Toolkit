@@ -15,7 +15,9 @@
 		<!-- Preconnect to external origins used at runtime -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<!-- Two connections: images use a plain one, fetch() API calls use CORS (crossorigin) -->
 		<link rel="preconnect" href="https://www.thecocktaildb.com" />
+		<link rel="preconnect" href="https://www.thecocktaildb.com" crossorigin />
 
 		<!-- Preload the hero background so the browser starts downloading it
 		     before it parses the CSS that references it (improves LCP). -->
