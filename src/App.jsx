@@ -27,8 +27,14 @@ const PageLoader = () => (
 function App() {
 	return (
 		<div className="app">
+			{/* Skip link: lets keyboard users jump past the nav directly to content */}
+			<a href="#main-content" className="skip-link">
+				Skip to main content
+			</a>
+
 			<Header />
-			<main className="main-content">
+
+			<main className="main-content" id="main-content" tabIndex={-1}>
 				<ErrorBoundary>
 					<Suspense fallback={<PageLoader />}>
 						<Routes>
@@ -43,6 +49,7 @@ function App() {
 					</Suspense>
 				</ErrorBoundary>
 			</main>
+
 			<Footer />
 		</div>
 	)

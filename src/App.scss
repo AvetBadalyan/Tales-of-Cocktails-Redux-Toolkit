@@ -8,6 +8,9 @@
 .main-content {
   flex: 1;
   min-height: calc(100vh - $header-height);
+  // tabindex="-1" lets the skip link transfer focus here.
+  // outline: none hides the browser's default focus ring on the container itself.
+  outline: none;
 
   @include tablet {
     min-height: calc(100vh - $header-height-mobile);
@@ -19,7 +22,7 @@
   @include flex-center;
   flex-direction: column;
   gap: $spacing-lg;
-  min-height: 60vh;
+  min-height: 100vh; // keeps the footer below the fold so it does not jump when the page loads
   color: $color-white-50;
 
   &__spinner {

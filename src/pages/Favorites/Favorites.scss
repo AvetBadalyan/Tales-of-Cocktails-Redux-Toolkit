@@ -99,14 +99,14 @@
     font-size: $font-size-sm;
 
     &--remove {
-      background: rgba(200, 50, 50, 0.2);
-      border-color: rgba(200, 50, 50, 0.5);
-      color: #ff6b6b;
+      background: $color-danger-bg;
+      border-color: $color-danger-border;
+      color: $color-danger;
 
       &:hover {
-        background: rgba(200, 50, 50, 0.4);
-        border-color: rgba(200, 50, 50, 0.5);
-        color: #ff6b6b;
+        background: $color-danger-bg-hover;
+        border-color: $color-danger-border;
+        color: $color-danger;
       }
     }
   }

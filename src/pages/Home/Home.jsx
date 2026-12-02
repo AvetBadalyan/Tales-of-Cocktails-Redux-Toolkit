@@ -47,6 +47,9 @@ export default function Home() {
 
 	return (
 		<div className="home">
+			{/* Screen-reader-only h1 for the home page — the header title is a <p>,
+			    so this gives assistive technologies a proper page heading. */}
+			<h1 className="sr-only">Tales of Cocktails — Cocktail Encyclopedia</h1>
 			<div className="home__hero">
 				<div className="home__cotd">
 					<p className="home__cotd-label">Cocktail of the Day</p>
@@ -67,6 +70,9 @@ export default function Home() {
 								src={getThumbUrl(cotd.cocktail.image, 'medium')}
 								alt={cotd.cocktail.name}
 								className="home__cotd-image"
+								width="288"
+								height="288"
+								fetchPriority="high"
 							/>
 							<p className="home__cotd-name">{cotd.cocktail.name}</p>
 						</Link>

@@ -11,18 +11,21 @@ export default function RecentlyViewed() {
 	return (
 		<div className="recently-viewed">
 			<p className="recently-viewed__label">Recently Viewed</p>
-			<div className="recently-viewed__list">
+			{/* <ul> is semantically correct here — it's an unordered list of links */}
+			<ul className="recently-viewed__list">
 				{recentlyViewed.map(item => (
-					<Link
-						key={item.id}
-						to={`/cocktail/${item.id}`}
-						className="recently-viewed__item"
-					>
-						<img src={getThumbUrl(item.image)} alt={item.name} loading="lazy" />
-						<span>{item.name}</span>
-					</Link>
+					<li key={item.id}>
+						<Link to={`/cocktail/${item.id}`} className="recently-viewed__item">
+							<img
+								src={getThumbUrl(item.image)}
+								alt={item.name}
+								loading="lazy"
+							/>
+							<span>{item.name}</span>
+						</Link>
+					</li>
 				))}
-			</div>
+			</ul>
 		</div>
 	)
 }

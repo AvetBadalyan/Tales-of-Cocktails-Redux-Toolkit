@@ -4,7 +4,7 @@ import {
 	fetchSearchCocktail,
 	setActiveFilter
 } from '@redux/features/cocktailSlice'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDispatch } from 'react-redux'
 import './SearchInput.scss'
 
@@ -13,11 +13,21 @@ export default function SearchInput() {
 	const debouncedSearch = useDebounce(searchText, 500)
 	const dispatch = useDispatch()
 
+	// Skip the effect on the very first render so we don't double-fetch on mount.
+	// Cocktails.jsx already dispatches fetchCocktails() on initial load.
+	const isFirstRender = useRef(true)
+
 	useEffect(() => {
+		if (isFirstRender.current) {
+			isFirstRender.current = false
+			return
+		}
+
 		if (debouncedSearch.trim()) {
 			dispatch(setActiveFilter(null))
 			dispatch(fetchSearchCocktail({ searchText: debouncedSearch.trim() }))
-		} else if (debouncedSearch === '') {
+		} else {
+			// User cleared the search — restore the full list
 			dispatch(fetchCocktails())
 		}
 	}, [debouncedSearch, dispatch])

@@ -119,6 +119,11 @@ const cocktailSlice = createSlice({
 			.addCase(fetchCocktailsByDigits.fulfilled, setListFulfilled)
 
 			// Single cocktail
+			.addCase(fetchSingleCocktail.pending, state => {
+				// Clear the previous cocktail immediately so the detail page shows
+				// a skeleton instead of the last visited cocktail while loading.
+				state.cocktail = null
+			})
 			.addCase(fetchSingleCocktail.fulfilled, (state, action) => {
 				state.loading = false
 				state.error = null

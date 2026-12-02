@@ -100,7 +100,8 @@ button {
     opacity: 0.5;
     cursor: not-allowed;
 
-    &:hover {
+    &:hover,
+    &:active {
       transform: none;
     }
   }
@@ -151,27 +152,6 @@ img {
 }
 
 // -----------------------------
-// App Container
-// -----------------------------
-.app {
-  min-height: 100vh;
-  background-color: $color-black;
-}
-
-// -----------------------------
-// Loading States
-// -----------------------------
-.loading-text {
-  text-align: center;
-  font-size: $font-size-md;
-  margin: $spacing-3xl auto;
-  color: $color-white-50;
-  letter-spacing: $letter-spacing-wider;
-  text-transform: uppercase;
-  animation: pulse 1.6s ease-in-out infinite;
-}
-
-// -----------------------------
 // Screen Reader Only
 // -----------------------------
 .sr-only {
@@ -184,4 +164,45 @@ img {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+// -----------------------------
+// Skip Navigation Link
+// (hidden until focused by keyboard users)
+// -----------------------------
+.skip-link {
+  @extend .sr-only;
+
+  &:focus {
+    position: fixed;
+    top: $spacing-sm;
+    left: $spacing-sm;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: $spacing-sm $spacing-lg;
+    clip: auto;
+    overflow: visible;
+    white-space: normal;
+    background: $color-burgundy;
+    color: $color-white;
+    border-radius: $radius-md;
+    z-index: $z-modal;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// -----------------------------
+// Reduced Motion
+// Users who set "reduce motion" in their OS get no animations.
+// -----------------------------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

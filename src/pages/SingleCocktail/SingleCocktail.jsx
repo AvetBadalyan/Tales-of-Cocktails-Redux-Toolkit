@@ -49,9 +49,18 @@ export default function SingleCocktail() {
 		}
 	}
 
+	// If the user opened this page directly (no history), go to /cocktails instead
+	const handleBack = () => {
+		if (window.history.length > 1) {
+			navigate(-1)
+		} else {
+			navigate('/cocktails')
+		}
+	}
+
 	return (
 		<div className="single-cocktail">
-			<button className="single-cocktail__back" onClick={() => navigate(-1)}>
+			<button className="single-cocktail__back" onClick={handleBack}>
 				← Back
 			</button>
 
@@ -72,6 +81,9 @@ export default function SingleCocktail() {
 						<img
 							src={getThumbUrl(cocktailData.image, 'medium')}
 							alt={cocktailData.name}
+							width="480"
+							height="480"
+							fetchPriority="high"
 						/>
 					</div>
 
@@ -120,8 +132,8 @@ export default function SingleCocktail() {
 								<span className="single-cocktail__label">Ingredients:</span>
 							</p>
 							<ul className="single-cocktail__ingredients-list">
-								{cocktailData.ingredients.map((ing, i) => (
-									<li key={i}>
+								{cocktailData.ingredients.map(ing => (
+									<li key={ing.name}>
 										<Link
 											to={`/ingredient/${encodeURIComponent(ing.name)}`}
 											className="single-cocktail__ingredient-link"

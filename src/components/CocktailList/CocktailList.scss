@@ -21,7 +21,7 @@
 
   &__stats {
     font-size: $font-size-sm;
-    color: $color-white-35;
+    color: $color-white-50;
     letter-spacing: $letter-spacing-normal;
     text-align: right;
     width: 100%;
@@ -160,7 +160,10 @@
   }
 
   @include mobile {
-    flex-direction: column !important;
+    // On mobile both normal and reversed cards stack vertically.
+    // The mobile @media block appears after --reverse in the compiled CSS,
+    // so cascade order overrides row-reverse without needing !important.
+    flex-direction: column;
     height: auto;
     min-height: unset;
 

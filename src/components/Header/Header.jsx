@@ -1,4 +1,4 @@
-import logo from '@assets/cocktails-logo-neon-light.jpg'
+import logo from '@assets/cocktails-logo-neon-light.webp'
 import { selectFavoritesCount } from '@redux/features/favoritesSlice'
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
@@ -51,10 +51,15 @@ export default function Header() {
 		<header className="header">
 			<nav className="header__nav">
 				<NavLink to="/" className="header__logo">
-					<img src={logo} alt="Tales of Cocktails" />
+					{/* Explicit width/height prevent layout shift (CLS) while the image loads */}
+					<img src={logo} alt="Tales of Cocktails" width="110" height="101" />
 				</NavLink>
 
-				<h1 className="header__title">Tales of Cocktails</h1>
+				{/* <p> not <h1>: the brand name is visual chrome, not a page heading.
+				    Each page provides its own <h1>. */}
+				<p className="header__title" aria-hidden="true">
+					Tales of Cocktails
+				</p>
 
 				{/* Desktop Navigation */}
 				<ul className="header__links">
@@ -75,26 +80,31 @@ export default function Header() {
 					))}
 				</ul>
 
-				{/* Mobile Menu Button */}
+				{/* Mobile Menu Button — aria-controls points to the mobile nav panel */}
 				<button
 					className={`header__menu-btn ${isMenuOpen ? 'header__menu-btn--open' : ''}`}
 					onClick={toggleMenu}
 					aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
 					aria-expanded={isMenuOpen}
+					aria-controls="mobile-nav"
 				>
 					<span className="header__menu-icon" />
 				</button>
 			</nav>
 
-			{/* Mobile Navigation Overlay */}
+			{/* Mobile Navigation Overlay — decorative, not interactive via keyboard */}
 			<div
 				className={`header__overlay ${isMenuOpen ? 'header__overlay--open' : ''}`}
 				onClick={() => setIsMenuOpen(false)}
+				aria-hidden="true"
 			/>
 
 			{/* Mobile Navigation Menu */}
-			<div
+			<nav
+				id="mobile-nav"
 				className={`header__mobile-menu ${isMenuOpen ? 'header__mobile-menu--open' : ''}`}
+				aria-label="Mobile navigation"
+				aria-hidden={!isMenuOpen ? true : undefined}
 			>
 				<ul className="header__mobile-links">
 					{navLinks.map(({ to, label, showBadge }) => (
@@ -113,7 +123,7 @@ export default function Header() {
 						</li>
 					))}
 				</ul>
-			</div>
+			</nav>
 		</header>
 	)
 }

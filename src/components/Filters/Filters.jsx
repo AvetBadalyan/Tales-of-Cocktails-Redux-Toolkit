@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/Skeleton/Skeleton'
 import {
 	fetchCategories,
 	fetchCocktails,
@@ -12,6 +13,16 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import './Filters.scss'
 
+const PLACEHOLDER_WIDTHS = [
+	'6rem',
+	'7rem',
+	'6rem',
+	'6rem',
+	'12rem',
+	'10rem',
+	'12rem',
+	'8rem'
+]
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 export default function Filters() {
@@ -60,6 +71,12 @@ export default function Filters() {
 					>
 						All
 					</button>
+					{/* Placeholder pills hold the row's height until categories load,
+					    so the content below doesn't jump */}
+					{categories.length === 0 &&
+						PLACEHOLDER_WIDTHS.map((width, i) => (
+							<Skeleton key={i} variant="text" width={width} height="3rem" />
+						))}
 					{categories.map(cat => (
 						<button
 							key={cat}

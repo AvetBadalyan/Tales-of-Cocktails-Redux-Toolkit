@@ -25,9 +25,18 @@ export default function Ingredient() {
 
 	const imageUrl = getIngredientImageUrl(name, 'medium')
 
+	// If the user opened this page directly (no history), go to /cocktails instead
+	const handleBack = () => {
+		if (window.history.length > 1) {
+			navigate(-1)
+		} else {
+			navigate('/cocktails')
+		}
+	}
+
 	return (
 		<div className="ingredient">
-			<button className="ingredient__back" onClick={() => navigate(-1)}>
+			<button className="ingredient__back" onClick={handleBack}>
 				← Back
 			</button>
 
@@ -57,7 +66,12 @@ export default function Ingredient() {
 				<>
 					<div className="ingredient__hero">
 						<div className="ingredient__image">
-							<img src={imageUrl} alt={ingredient.strIngredient} />
+							<img
+								src={imageUrl}
+								alt={ingredient.strIngredient}
+								width="200"
+								height="200"
+							/>
 						</div>
 
 						<div className="ingredient__info">

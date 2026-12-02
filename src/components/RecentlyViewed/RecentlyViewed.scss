@@ -18,6 +18,7 @@
     gap: $spacing-md;
     overflow-x: auto;
     padding-bottom: $spacing-sm;
+    list-style: none; // reset <ul> default bullet points
 
     // Hide scrollbar but keep functionality
     scrollbar-width: thin;

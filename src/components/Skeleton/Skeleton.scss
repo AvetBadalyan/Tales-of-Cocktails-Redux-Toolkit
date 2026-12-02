@@ -46,9 +46,11 @@
     padding: $spacing-xl;
   }
 
+  // The button skeleton needs a pill shape. Specificity of .skeleton-card__button
+  // beats .skeleton--rect because it appears later in the file (same specificity, later wins).
   &__button {
     margin-top: $spacing-sm;
-    border-radius: $radius-full !important;
+    border-radius: $radius-full;
   }
 
   @include tablet {

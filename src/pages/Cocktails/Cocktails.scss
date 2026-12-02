@@ -35,6 +35,19 @@
     }
   }
 
+  &__error {
+    width: $container-width;
+    max-width: $container-max-width;
+    margin: 0 auto $spacing-lg;
+    padding: $spacing-md $spacing-lg;
+    background: rgba(74, 2, 3, 0.25);
+    border: 1px solid rgba(74, 2, 3, 0.5);
+    border-radius: $radius-md;
+    color: $color-white-90;
+    font-size: $font-size-base;
+    text-align: center;
+  }
+
   @include tablet {
     min-height: calc(100vh - $header-height-mobile);
   }

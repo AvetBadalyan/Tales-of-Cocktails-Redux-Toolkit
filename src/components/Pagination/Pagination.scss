@@ -41,8 +41,10 @@
       border-color: $color-burgundy;
       color: $color-white;
 
-      &:hover {
-        background: $color-burgundy !important;
+      // The compound selector here (:hover:not(:disabled)) has higher specificity
+      // than the base :hover rule above, so we don't need !important.
+      &:hover:not(:disabled) {
+        background: $color-burgundy;
       }
     }
 
@@ -56,7 +58,7 @@
     align-items: center;
     justify-content: center;
     width: 3rem;
-    color: $color-white-35;
+    color: $color-white-50;
     font-size: $font-size-md;
     letter-spacing: 2px;
   }

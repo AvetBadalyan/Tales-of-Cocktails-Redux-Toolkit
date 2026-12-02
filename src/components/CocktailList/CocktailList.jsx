@@ -36,7 +36,11 @@ export default function CocktailList() {
 		return (
 			<section className="cocktail-list">
 				<h2 className="cocktail-list__title">Sweet, Yummy & Delicious</h2>
-				<CocktailListSkeleton count={6} />
+				{/* Reserve the stats line and a full page of cards so the layout doesn't jump when data arrives */}
+				<p className="cocktail-list__stats" aria-hidden="true">
+					&nbsp;
+				</p>
+				<CocktailListSkeleton count={ITEMS_PER_PAGE} />
 			</section>
 		)
 	}
@@ -96,9 +100,9 @@ function CocktailCard({ cocktail, isReverse, index }) {
 			<div className="cocktail-card__divider" />
 
 			<div className="cocktail-card__body">
-				<h3 className="cocktail-card__name">Name: {name}</h3>
-				{glass && <p className="cocktail-card__glass">Glass: {glass}</p>}
-				{info && <p className="cocktail-card__info">Info: {info}</p>}
+				<h3 className="cocktail-card__name">{name}</h3>
+				{glass && <p className="cocktail-card__glass">{glass}</p>}
+				{info && <p className="cocktail-card__info">{info}</p>}
 				<Link to={`/cocktail/${id}`} className="cocktail-card__btn">
 					Details
 				</Link>

@@ -12,6 +12,10 @@
     @include backdrop-blur(10px);
     border-bottom: 1px solid $color-white-12;
     box-shadow: $shadow-sm;
+    // backdrop-filter makes this a stacking context, so lift the whole bar
+    // above the slide-in menu to keep the close button clickable
+    position: relative;
+    z-index: $z-fixed + 1;
   }
 
   &__logo {
@@ -63,7 +67,7 @@
       &:not(:last-child)::after {
         content: '|';
         margin-left: $spacing-md;
-        color: $color-white-35;
+        color: $color-white-50;
       }
     }
 
@@ -215,12 +219,20 @@
     background: $color-black;
     border-left: 1px solid $color-white-12;
     transform: translateX(100%);
-    transition: transform $transition-base;
+    // visibility keeps the off-screen links out of the tab order and a11y tree
+    visibility: hidden;
+    transition:
+      transform $transition-base,
+      visibility 0s linear 0.3s;
     z-index: $z-fixed;
     padding-top: calc($header-height + $spacing-xl);
 
     &--open {
       transform: translateX(0);
+      visibility: visible;
+      transition:
+        transform $transition-base,
+        visibility 0s;
     }
   }
 

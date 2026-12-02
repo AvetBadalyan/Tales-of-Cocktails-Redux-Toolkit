@@ -7,11 +7,15 @@
 // -----------------------------
 $color-black: #000000;
 $color-dark: #0a0a0a;
-$color-dark-card: #120404;
 $color-burgundy: rgb(74, 2, 3);
 $color-burgundy-light: rgba(74, 2, 3, 0.9);
-$color-burgundy-hover: rgba(74, 2, 3, 0.55);
 $color-red-accent: rgb(236, 55, 35);
+
+// Danger / destructive-action colors
+$color-danger: #ff6b6b;
+$color-danger-bg: rgba(200, 50, 50, 0.2);
+$color-danger-bg-hover: rgba(200, 50, 50, 0.4);
+$color-danger-border: rgba(200, 50, 50, 0.5);
 
 $color-white: #ffffff;
 $color-white-90: rgba(255, 255, 255, 0.92);
@@ -186,23 +190,14 @@ $breakpoint-xl: 1200px;
 
 @keyframes shimmer {
   0% {
-    background-position: -200% 0;
+    transform: translateX(-100%);
   }
   100% {
-    background-position: 200% 0;
+    transform: translateX(100%);
   }
 }
 
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+// (unused keyframe removed — no component animates slideDown)
 
 // -----------------------------
 // Utility Mixins
@@ -232,14 +227,25 @@ $breakpoint-xl: 1200px;
 }
 
 @mixin skeleton-loading {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.05) 25%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.05) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
+  background: rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+
+  // The shimmer sweep uses a transform on a pseudo-element so it runs on
+  // the GPU compositor (transform is composited; background-position is not).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    animation: shimmer 1.5s infinite;
+  }
 }
 
 // Button-styled link (for <Link> / <a> that should look like a button).
